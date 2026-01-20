@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Typing Speed Test - Test Your Typing Speed</title>
+  </head>
+  <body>
+    <div id="root">
+      <div style="padding: 20px; text-align: center; font-family: Arial, sans-serif;">
+        <p>Loading React App...</p>
+        <p style="font-size: 12px; color: #666;">If this message doesn't disappear, check the browser console (F12)</p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script>
+      // Fallback: if React doesn't load in 5 seconds, show error
+      setTimeout(() => {
+        const root = document.getElementById('root');
+        if (root && root.innerHTML.includes('Loading React App')) {
+          root.innerHTML = `
+            <div style="padding: 20px; font-family: Arial, sans-serif; max-width: 600px; margin: 50px auto;">
+              <h1>⚠️ React App Not Loading</h1>
+              <p>Please open the browser console (Press F12) and check for errors.</p>
+              <p><strong>Steps to debug:</strong></p>
+              <ol>
+                <li>Press F12 to open Developer Tools</li>
+                <li>Click on the "Console" tab</li>
+                <li>Look for red error messages</li>
+                <li>Share those errors to get help</li>
+              </ol>
+              <button onclick="window.location.reload()" style="padding: 10px 20px; font-size: 16px; margin-top: 20px;">
+                Reload Page
+              </button>
+            </div>
+          `;
+        }
+      }, 5000);
+    </script>
+  </body>
+</html>
+
+
